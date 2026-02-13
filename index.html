@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi amada Odeth</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Montserrat:wght@300;400&display=swap');
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0; padding: 0; min-height: 100vh;
+            background: radial-gradient(circle, #ff9a9e, #fad0c4, #ff6b6b);
+            font-family: 'Montserrat', sans-serif;
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: center; 
+            overflow-x: hidden; overflow-y: auto;
+        }
+
+        #effects-layer {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1;
+        }
+
+        /* --- ELEMENTOS FLOTANTES --- */
+        .floating-photo {
+            position: absolute; width: 85px; height: 85px;
+            border-radius: 50%; border: 3px solid white;
+            object-fit: cover; box-shadow: 0 0 15px rgba(255,255,255,0.6);
+            animation: floatUp 8s linear forwards; opacity: 0.9;
+        }
+
+        .floating-heart {
+            position: absolute; color: white; font-size: 30px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+            animation: floatUp 6s linear forwards;
+        }
+
+        .sparkle {
+            position: absolute; background: white; border-radius: 50%;
+            box-shadow: 0 0 15px white; animation: twinkle 1.5s infinite ease-in-out;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(115vh) scale(0.5) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(-25vh) scale(1.3) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.6); }
+            50% { opacity: 1; transform: scale(1.4); }
+        }
+
+        .main-wrapper {
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: center; width: 100%; z-index: 10; 
+            padding: 40px 0; min-height: 100vh;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(15px);
+            padding: 40px 20px; border-radius: 35px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            max-width: 500px; width: 90%; text-align: center;
+        }
+
+        h1 {
+            color: white; font-family: 'Great Vibes', cursive;
+            font-size: 4.5rem; margin: 0; text-shadow: 3px 3px 12px rgba(0,0,0,0.2);
+        }
+
+        .subtext { color: white; font-size: 1.1rem; margin-bottom: 35px; }
+
+        .btn-magic {
+            background: #ff4d6d; color: white; border: none;
+            padding: 20px 45px; font-size: 1.4rem; border-radius: 60px;
+            cursor: pointer; font-weight: bold; box-shadow: 0 10px 25px rgba(255, 77, 109, 0.4);
+        }
+
+        #surprise { display: none; margin-top: 25px; animation: fadeIn 1s forwards; }
+
+        .heart-sparkle-container { position: relative; display: inline-block; margin-bottom: 10px; }
+        .heart-beat { font-size: 70px; display: block; animation: pulse 1s infinite; filter: drop-shadow(0 0 15px #ff4d6d); }
+        .mini-heart { position: absolute; color: #ff4d6d; font-size: 20px; pointer-events: none; animation: flyOut 1.5s ease-out forwards; }
+
+        @keyframes flyOut {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--mx), var(--my)) scale(0); opacity: 0; }
+        }
+
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+
+        .carta-papel {
+            background: #ffffff; padding: 25px; border-radius: 20px;
+            color: #333; font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem; line-height: 1.4; text-align: left;
+            border-bottom: 8px solid #ff4d6d; box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        /* --- GALERÍA --- */
+        .gallery-title { color: white; font-family: 'Great Vibes', cursive; font-size: 3rem; margin-top: 40px; display: none; }
+        .notita { color: white; background: rgba(0, 0, 0, 0.3); padding: 10px 20px; border-radius: 30px; margin-bottom: 20px; font-size: 0.85rem; display: none; }
+        
+        .gallery-grid { 
+            display: none; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 15px; 
+            width: 85%; 
+            max-width: 480px; 
+            padding-bottom: 30px; 
+        }
+
+        .photo-card { width: 100%; aspect-ratio: 1/1; perspective: 1000px; }
+
+        .photo-inner { 
+            position: relative; width: 100%; height: 100%; 
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); 
+            transform-style: preserve-3d; 
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.6), 0 0 40px rgba(255, 182, 193, 0.4);
+            border-radius: 12px;
+        }
+
+        .photo-card.flipped .photo-inner { transform: rotateY(180deg); }
+
+        .photo-front, .photo-back { 
+            position: absolute; width: 100%; height: 100%; 
+            backface-visibility: hidden; border-radius: 12px; 
+            border: 3px solid #ffcad4; background: white; overflow: hidden;
+        }
+
+        .photo-front img { width: 100%; height: 100%; object-fit: cover; }
+
+        .photo-back { 
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe4e9 100%); 
+            color: #ff4d6d; display: flex; justify-content: center; 
+            align-items: center; padding: 10px; transform: rotateY(180deg); 
+            font-family: 'Dancing Script', cursive; font-size: 0.8rem; text-align: center;
+        }
+
+        /* --- FRASE FINAL LATIENTE --- */
+        .final-phrase {
+            display: none;
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: white;
+            text-align: center;
+            margin: 40px 0 100px 0;
+            text-shadow: 0 0 20px #ff4d6d, 0 0 40px #ff4d6d;
+            animation: heartPulse 1.5s infinite ease-in-out;
+            z-index: 10;
+        }
+
+        @keyframes heartPulse {
+            0%, 100% { transform: scale(1); text-shadow: 0 0 20px #ff4d6d, 0 0 40px #ff4d6d; }
+            50% { transform: scale(1.15); text-shadow: 0 0 30px #ffffff, 0 0 50px #ff4d6d; }
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div id="effects-layer"></div>
+
+    <div class="main-wrapper" id="mainWrapper">
+        <div class="container">
+            <h1>Odeth</h1>
+            <p class="subtext">Mi vida entera y mi razón de sonreír</p>
+            <button class="btn-magic" id="btn" onclick="reveal(event)">Presiona aquí ❤️</button>
+
+            <div id="surprise">
+                <div class="heart-sparkle-container" id="heartContainer">
+                    <span class="heart-beat">💖</span>
+                </div>
+                <div class="carta-papel">
+                    Mi hermosa Odeth, mi Lovesita... <br><br>
+                    Hoy es un día especial, pero la verdad es que cada día a tu lado es un regalo para mí. No existen palabras suficientes para decirte lo mucho que te amo y lo afortunado que me siento de poder llamarte mi novia. <br><br>
+                    Quería decirte que me encantan mucho tus ojos, son mi parte favorita de ti. Perdóname por ser tan celoso a veces, pero es que te amo tanto que me da miedo perderte; así loco tienes que amarme. CARAJOOO!!! <br><br>
+                    Discúlpame por las veces que te he hecho llorar, me duele en el alma saber que yo causé eso. Por favor, deja de pensar a veces que no te amo, porque eres mi universo entero y te amooo muchisisisimoooo con todo mi corazon, mi alma y todooo mi engreida. Me encanta todo de ti, incluso tu hormonalidad y esos cambios que te hacen ser tú misma. MI CALENTURIENTA!!! <br><br>
+                    Sabes, algo que me vuelve loco de amor es cuando haces tus dramas, ¡me encantan! Me fascina cuando te pones toda chiclosa conmigo, porque siento que somos uno solo. Me encanta cuando eres engreída, porque me das la oportunidad de consentirte como la reina que eres. Y sobre todo, me encanta ser el bebé que tú dices que soy; jajjsjs, Tu tambien eres mi bebita hermosha. <br><br>
+                    Eres la persona más increíble que conozco. Tu ternura y tu apoyo me tienen completamente enamorado. Gracias por elegirme cada día y por ser mi lugar seguro. No importa cuánto tiempo pase, siempre encontraré una nueva razón para amarte más y más. Eres mi felicidad, mi berrinchuda favorita y la mujer de mi vida. Prometo cuidarte siempre.
+                    <div style="text-align: right; color:#ff4d6d; font-weight: bold; font-size: 1.6rem; margin-top:20px;">
+                        Con todo mi amor, <br>Tu noviecito Alejandro
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 id="gTitle" class="gallery-title">Nuestros Momentos</h2>
+        <div id="notita" class="notita">❤️ Toca las fotos para que veas unas de las muchas cosas que pienso y siento por ti ❤️</div>
+        <div id="gGrid" class="gallery-grid"></div>
+        
+        <div id="finalPhrase" class="final-phrase">TE AMOO MUCHO MI NIÑA</div>
+    </div>
+
+    <script>
+        // CONFIGURA TUS LINKS AQUÍ
+        const MIS_FOTOS_GALERIA = [
+            "https://i.postimg.cc/x8KV3LFN/Whats-App-Image-2026-02-13-at-09-42-14.jpg",
+            "https://i.postimg.cc/pL0bCWkj/Whats-App-Image-2026-02-13-at-09-42-15-(1).jpg",
+            "https://i.postimg.cc/SQcB57DK/Whats-App-Image-2026-02-13-at-09-42-16-(1).jpg",
+            "https://i.postimg.cc/x1phHsTF/Whats-App-Image-2026-02-13-at-09-42-17-(1).jpg",
+            "https://i.postimg.cc/vm1jvW4g/Whats-App-Image-2026-02-13-at-09-42-17.jpg",
+            "https://i.postimg.cc/dVh4MJw6/Whats-App-Image-2026-02-13-at-09-42-20-(1).jpg",
+            "https://i.postimg.cc/JhJxnKyD/Whats-App-Image-2026-02-13-at-09-42-20-(2).jpg",
+            "https://i.postimg.cc/G2CQsYG1/Whats-App-Image-2026-02-13-at-09-42-20.jpg",
+            "https://i.postimg.cc/1trK0trt/Whats-App-Image-2026-02-13-at-09-42-21.jpg",
+            "https://i.postimg.cc/Wz96KHKV/Whats-App-Image-2026-02-13-at-09-42-22-(2).jpg",
+            "https://i.postimg.cc/tCTzP91S/Whats-App-Image-2026-02-13-at-09-42-22.jpg",
+            "https://i.postimg.cc/SNvffHCc/Whats-App-Image-2026-02-13-at-09-42-23.jpg"
+        ];
+
+        const MIS_FOTOS_FLOTANTES = [
+           "https://i.postimg.cc/cJXqDsmf/Whats-App-Image-2026-02-13-at-09-42-14-(1).jpg",
+            "https://i.postimg.cc/xdcrFw4S/Whats-App-Image-2026-02-13-at-09-42-15.jpg",
+            "https://i.postimg.cc/7YVpPPvv/Whats-App-Image-2026-02-13-at-09-42-16.jpg",
+            "https://i.postimg.cc/XqWz3mQC/Whats-App-Image-2026-02-13-at-09-42-18-(1).jpg",
+            "https://i.postimg.cc/nLQRmpWQ/Whats-App-Image-2026-02-13-at-09-42-18-(2).jpg",
+            "https://i.postimg.cc/sxKwzXMY/Whats-App-Image-2026-02-13-at-09-42-18.jpg",
+            "https://i.postimg.cc/fWvHmH8q/Whats-App-Image-2026-02-13-at-09-42-19.jpg",
+            "https://i.postimg.cc/sxf4TrT7/Whats-App-Image-2026-02-13-at-09-42-22-(1).jpg"
+        ];
+
+        const frasesAmor = [
+             "Eres el sueño más bonito que se volvió realidad en mi vida.",
+            "Cada vez que te veo sonreír, mi mundo se ilumina por completo.",
+            "Gracias por ser mi paz en medio de cualquier tormenta, mi amor.",
+            "No hay lugar en el mundo donde prefiera estar que en tus brazos.",
+            "Amo cada pequeño detalle de ti, desde tu risa hasta tu mirada.",
+            "Prometo cuidarte y amarte más de lo que nadie jamás lo ha hecho.",
+            "Eres la razón por la que cada uno de mis días es especial.",
+            "Mi único deseo es que nuestro 'para siempre' nunca se termine.",
+            "Tu amor es el combustible que hace que mi corazón siga latiendo.",
+            "Eres mi presente más hermoso y el futuro que siempre soñé.",
+            "No importa lo que pase, siempre estaré aquí para sostener tu mano.",
+            "Te amo con toda mi alma, hoy, mañana y por el resto de mi vida."
+        ];
+
+        const grid = document.getElementById('gGrid');
+        MIS_FOTOS_GALERIA.forEach((foto, i) => {
+            const card = document.createElement('div');
+            card.className = 'photo-card';
+            card.onclick = () => card.classList.toggle('flipped');
+            card.innerHTML = `<div class="photo-inner"><div class="photo-front"><img src="${foto}"></div><div class="photo-back"><div>${frasesAmor[i]}</div></div></div>`;
+            grid.appendChild(card);
+        });
+
+        const layer = document.getElementById('effects-layer');
+        function createAmbientEffects() {
+            const s = document.createElement('div');
+            s.className = 'sparkle';
+            const size = Math.random() * 7 + 4 + 'px';
+            s.style.width = size; s.style.height = size;
+            s.style.top = Math.random() * 100 + 'vh';
+            s.style.left = Math.random() * 100 + 'vw';
+            layer.appendChild(s);
+            setTimeout(() => s.remove(), 1500);
+
+            if(Math.random() > 0.4) {
+                const h = document.createElement('div');
+                h.className = 'floating-heart';
+                h.innerHTML = '❤️';
+                h.style.left = Math.random() * 100 + 'vw';
+                layer.appendChild(h);
+                setTimeout(() => h.remove(), 6000);
+            }
+
+            if(Math.random() > 0.82) {
+                const img = document.createElement('img');
+                img.className = 'floating-photo';
+                img.src = MIS_FOTOS_FLOTANTES[Math.floor(Math.random() * MIS_FOTOS_FLOTANTES.length)];
+                img.style.left = Math.random() * 100 + 'vw';
+                layer.appendChild(img);
+                setTimeout(() => img.remove(), 8000);
+            }
+        }
+        setInterval(createAmbientEffects, 200);
+
+        function burstHearts() {
+            const container = document.getElementById('heartContainer');
+            if(!container) return;
+            const mh = document.createElement('span');
+            mh.className = 'mini-heart';
+            mh.innerHTML = '❤️';
+            mh.style.setProperty('--mx', (Math.random()-0.5)*250 + 'px');
+            mh.style.setProperty('--my', (Math.random()-0.5)*250 + 'px');
+            container.appendChild(mh);
+            setTimeout(() => mh.remove(), 1500);
+        }
+
+        function reveal() {
+            document.body.style.justifyContent = 'flex-start';
+            document.getElementById('btn').style.display = 'none';
+            document.getElementById('surprise').style.display = 'block';
+            document.getElementById('gTitle').style.display = 'block';
+            document.getElementById('notita').style.display = 'block';
+            document.getElementById('gGrid').style.display = 'grid';
+            document.getElementById('finalPhrase').style.display = 'block'; // Muestra la frase final
+            setInterval(burstHearts, 200);
+        }
+    </script>
+</body>
+</html>
